@@ -518,7 +518,7 @@ export const AppProvider = ({ children }) => {
     const newMessage = {
       id: `msg-${Date.now()}`,
       senderId: currentUser.id,
-      senderName: currentUser.role === 'CLIENT' ? currentUser.name : `Orange Mantra – Interview Project Team (${currentUser.name})`,
+      senderName: currentUser.role === 'CLIENT' ? currentUser.name : `Webibm Team (${currentUser.name})`,
       senderRole: currentUser.role === 'CLIENT' ? 'CLIENT' : 'ADMIN',
       text,
       timestamp: new Date().toLocaleString([], { hour: '2-digit', minute: '2-digit' }),
@@ -567,7 +567,7 @@ export const AppProvider = ({ children }) => {
           id: `notif-${Date.now()}`,
           targetRole: 'CLIENT',
           targetUserId: clientTargetId,
-          title: 'New Message from Orange Mantra – Interview Project Team',
+          title: 'New Message from Webibm Team',
           message: text.slice(0, 100),
           timestamp: new Date().toLocaleString([], { hour: '2-digit', minute: '2-digit' }),
           read: false,
@@ -605,7 +605,7 @@ export const AppProvider = ({ children }) => {
         {
           id: `msg-${Date.now()}`,
           senderId: 'user-admin-1',
-          senderName: 'Orange Mantra – Interview Project Team',
+          senderName: 'Webibm Team',
           senderRole: 'ADMIN',
           text: `Welcome ${client.name}! This is your direct communication line with your dedicated project management team.`,
           timestamp: new Date().toLocaleString([], { hour: '2-digit', minute: '2-digit' })

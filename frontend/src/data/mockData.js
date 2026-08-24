@@ -57,9 +57,9 @@ export const MOCK_USERS = [
   {
     id: 'user-admin-1',
     name: 'Alex Mercer',
-    email: 'alex.mercer@orangemantra.com',
+    email: 'alex.mercer@webibm.com',
     role: 'ADMIN',
-    companyName: 'Orange Mantra',
+    companyName: 'Webibm',
     title: 'Lead Technical Project Manager & Partner',
     joinedDate: '2024-05-10',
     status: 'Active'
@@ -69,9 +69,9 @@ export const MOCK_USERS = [
   {
     id: 'user-dev-2',
     name: 'Maya Patel',
-    email: 'maya.patel@orangemantra.com',
+    email: 'maya.patel@webibm.com',
     role: 'DEVELOPER',
-    companyName: 'Orange Mantra',
+    companyName: 'Webibm',
     title: 'Senior Backend & UI Architect',
     skills: ['React', 'Node.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL'],
     workload: 3,
@@ -82,9 +82,9 @@ export const MOCK_USERS = [
   {
     id: 'user-dev-2',
     name: 'Maya Patel',
-    email: 'maya.patel@orangemantra.com',
+    email: 'maya.patel@webibm.com',
     role: 'DEVELOPER',
-    companyName: 'Orange Mantra',
+    companyName: 'Webibm',
     title: 'Frontend Specialist & UI Engineer',
     skills: ['React', 'TypeScript', 'Tailwind CSS', 'Next.js', 'Framer Motion'],
     workload: 2,
@@ -95,9 +95,9 @@ export const MOCK_USERS = [
   {
     id: 'user-dev-3',
     name: 'Liam O\'Connor',
-    email: 'liam.oconnor@orangemantra.com',
+    email: 'liam.oconnor@webibm.com',
     role: 'DEVELOPER',
-    companyName: 'Orange Mantra',
+    companyName: 'Webibm',
     title: 'Full-Stack Integrations Engineer',
     skills: ['React', 'Express', 'Redis', 'WebSockets', 'Payment Gateways'],
     workload: 2,
@@ -108,9 +108,9 @@ export const MOCK_USERS = [
   {
     id: 'user-dev-4',
     name: 'Zoe Nguyen',
-    email: 'zoe.nguyen@orangemantra.com',
+    email: 'zoe.nguyen@webibm.com',
     role: 'DEVELOPER',
-    companyName: 'Orange Mantra',
+    companyName: 'Webibm',
     title: 'QA Automation & Frontend Engineer',
     skills: ['Jest', 'Playwright', 'React Testing', 'Accessibility', 'CI/CD'],
     workload: 1,
@@ -121,9 +121,9 @@ export const MOCK_USERS = [
   {
     id: 'user-dev-5',
     name: 'Julian Brooks',
-    email: 'julian.brooks@orangemantra.com',
+    email: 'julian.brooks@webibm.com',
     role: 'DEVELOPER',
-    companyName: 'Orange Mantra',
+    companyName: 'Webibm',
     title: 'Cloud Architect & DevOps Engineer',
     skills: ['Kubernetes', 'AWS/GCP', 'Terraform', 'PostgreSQL', 'Microservices'],
     workload: 1,
@@ -827,7 +827,7 @@ export const MOCK_SUPPORT_TICKETS = [
       {
         id: 'resp-302',
         senderId: 'user-admin-1',
-        senderName: 'Orange Mantra Support Team',
+        senderName: 'Webibm Support Team',
         senderRole: 'ADMIN',
         isInternal: false,
         message: 'The report parser has been updated to include all multi-currency tax jurisdictions. You can now download the refreshed report from your dashboard.',
@@ -949,7 +949,7 @@ export const MOCK_CONVERSATIONS = [
       {
         id: 'msg-2',
         senderId: 'user-admin-1',
-        senderName: 'Orange Mantra Team (Alex Mercer)',
+        senderName: 'Webibm Team (Alex Mercer)',
         senderRole: 'ADMIN',
         text: 'Hi Sarah! Yes, Apple Pay domain verification has been configured on the sandbox. We are staging the build by Wednesday afternoon for your team to review.',
         timestamp: '2026-08-17 14:35'
@@ -965,7 +965,7 @@ export const MOCK_CONVERSATIONS = [
       {
         id: 'msg-4',
         senderId: 'user-admin-1',
-        senderName: 'Orange Mantra Team (Alex Mercer)',
+        senderName: 'Webibm Team (Alex Mercer)',
         senderRole: 'ADMIN',
         text: 'Yes, we will review this requirement. We can architect this as part of Sprint 3 without impacting the September 30 target delivery date.',
         timestamp: '2026-08-17 15:30'
@@ -995,7 +995,7 @@ export const MOCK_CONVERSATIONS = [
       {
         id: 'msg-22',
         senderId: 'user-admin-1',
-        senderName: 'Orange Mantra Team (Alex Mercer)',
+        senderName: 'Webibm Team (Alex Mercer)',
         senderRole: 'ADMIN',
         text: 'Security compliance report signed and uploaded to your files tab.',
         timestamp: '2026-08-16 18:00'
@@ -1025,7 +1025,7 @@ export const MOCK_CONVERSATIONS = [
       {
         id: 'msg-32',
         senderId: 'user-admin-1',
-        senderName: 'Orange Mantra Team (Alex Mercer)',
+        senderName: 'Webibm Team (Alex Mercer)',
         senderRole: 'ADMIN',
         text: 'Glad to hear! The offline queue should automatically push logs when entering 4G range.',
         timestamp: '2026-08-15 11:55'
@@ -1060,7 +1060,7 @@ export const MOCK_NOTIFICATIONS = [
     targetRole: 'CLIENT',
     targetUserId: 'user-client-1',
     title: 'New Support Update',
-    message: 'Orange Mantra Support Team replied to Ticket #TICK-101: "Login button not working".',
+    message: 'Webibm Support Team replied to Ticket #TICK-101: "Login button not working".',
     timestamp: '2026-08-16 11:20',
     read: false,
     type: 'ticket',

@@ -1,5 +1,5 @@
 /**
- * Runtime Constants and Enums for Orange Mantra Platform JavaScript Build
+ * Runtime Constants and Enums for Webibm Platform JavaScript Build
  */
 
 export const USER_ROLES = {

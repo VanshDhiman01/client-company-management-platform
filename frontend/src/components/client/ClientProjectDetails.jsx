@@ -247,7 +247,7 @@ export const ClientProjectDetails = ({ project: propProject, onBack: propOnBack 
                 Direct Communication Channel
               </h2>
               <p className="text-[11px] text-slate-500">
-                Live line with Orange Mantra – Interview Project Team
+                Live line with Webibm Team
               </p>
             </div>
             <span className="flex items-center gap-1.5 text-xs text-emerald-600 font-medium">
