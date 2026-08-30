@@ -151,10 +151,10 @@ export const AuthPage = () => {
           </div>
         </div>
         <h2 className="text-center text-2xl font-bold tracking-tight text-white">
-          Webibm
+          Client–Company Platform
         </h2>
         <p className="mt-1 text-center text-xs text-slate-400">
-          Client–Company Management & Delivery System
+          Project Management & Collaboration
         </p>
       </div>
 

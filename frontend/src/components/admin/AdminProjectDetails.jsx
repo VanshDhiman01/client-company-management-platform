@@ -513,7 +513,7 @@ export const AdminProjectDetails = ({ project: propProject, onBack: propOnBack }
           <form onSubmit={handleSendMessage} className="p-4 border-t border-slate-200 bg-white flex items-center gap-2">
             <input
               type="text"
-              placeholder="Reply to client as Webibm Team..."
+              placeholder="Reply to client as Client-Company Platform Team..."
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
               className="flex-1 px-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-violet-500 focus:outline-hidden"

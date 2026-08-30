@@ -1,5 +1,5 @@
 /**
- * Runtime Constants and Enums for Webibm Platform JavaScript Build
+ * Runtime Constants and Enums for Client-Company Platform Platform JavaScript Build
  */
 
 export const USER_ROLES = {

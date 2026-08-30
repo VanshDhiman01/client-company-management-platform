@@ -232,7 +232,7 @@ export const ClientMessages = () => {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                    Webibm
+                    Client-Company Platform
                     <span className="px-2 py-0.5 text-[10px] font-semibold bg-emerald-50 text-emerald-700 rounded-full border border-emerald-200">
                       Active SLA
                     </span>

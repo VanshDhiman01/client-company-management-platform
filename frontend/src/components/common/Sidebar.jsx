@@ -135,7 +135,7 @@ export const Sidebar = ({ isOpen, onClose }) => {
             </div>
             <div>
               <span className="font-bold text-sm tracking-tight text-white block">
-                Webibm
+                Client-Company Platform
               </span>
               <span className="text-[10px] text-slate-400 font-medium tracking-wide uppercase">
                 {currentUser.role === 'CLIENT'
