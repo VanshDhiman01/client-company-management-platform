@@ -1,7 +1,7 @@
 {
-  "name": "orange-mantra-backend",
+  "name": "client-platform-backend",
   "version": "1.0.0",
-  "description": "Backend API for Orange Mantra Platform",
+  "description": "Backend API for Client Company Management Platform",
   "main": "src/server.js",
   "type": "module",
   "scripts": {

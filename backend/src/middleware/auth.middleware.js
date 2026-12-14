@@ -9,7 +9,7 @@ export const authenticateToken = (req, res, next) => {
   }
 
   try {
-    const secret = process.env.JWT_SECRET || 'orange_mantra_secret_jwt_key_2026';
+    const secret = process.env.JWT_SECRET || 'client_platform_secret_jwt_key_2026';
     const decoded = jwt.verify(token, secret);
     req.user = decoded;
     next();

@@ -106,7 +106,7 @@ export const sendMessageWithAttachment = async (req, res, next) => {
       attachmentSize = (req.file.size / (1024 * 1024)).toFixed(2) + ' MB';
 
       const uploadStream = cloudinary.uploader.upload_stream(
-        { resource_type: 'auto', folder: 'orange-mantra-messages' },
+        { resource_type: 'auto', folder: 'client-messages' },
         async (error, result) => {
           if (error) {
             return next(error);

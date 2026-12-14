@@ -17,7 +17,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Health Check
 app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'OK', message: 'Orange Mantra Backend API is running smoothly' });
+  res.status(200).json({ status: 'OK', message: 'Backend API is running smoothly' });
 });
 
 // API Routes

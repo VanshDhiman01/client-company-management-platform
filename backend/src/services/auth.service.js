@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
 const prisma = new PrismaClient();
-const JWT_SECRET = process.env.JWT_SECRET || 'orange_mantra_secret_jwt_key_2026';
+const JWT_SECRET = process.env.JWT_SECRET || 'client_platform_secret_jwt_key_2026';
 
 export const registerUser = async (data) => {
   const normalizedEmail = (data.email || '').trim().toLowerCase();

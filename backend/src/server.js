@@ -35,7 +35,7 @@ io.on('connection', (socket) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`🚀 Orange Mantra Backend Server running on http://localhost:${PORT}`);
+  console.log(`🚀 Backend Server running on http://localhost:${PORT}`);
 });
 
 export { io };
