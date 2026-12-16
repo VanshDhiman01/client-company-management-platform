@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 
+import { UPLOADS_ROOT } from './config/cloudinary.js';
 import authRoutes from './routes/auth.routes.js';
 import projectRequestRoutes from './routes/projectRequest.routes.js';
 import projectRoutes from './routes/project.routes.js';
@@ -14,6 +15,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use('/api/uploads', express.static(UPLOADS_ROOT));
 
 // Health Check
 app.get('/health', (req, res) => {

@@ -1,5 +1,5 @@
 import * as authService from '../services/auth.service.js';
-import cloudinary from '../config/cloudinary.js';
+import { uploadBuffer } from '../config/cloudinary.js';
 
 export const register = async (req, res, next) => {
   try {
@@ -53,16 +53,10 @@ export const uploadAvatar = async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'No image uploaded' });
     }
     
-    // Upload image to Cloudinary from memory buffer
-    const result = await new Promise((resolve, reject) => {
-      const uploadStream = cloudinary.uploader.upload_stream(
-        { folder: 'avatars', transformation: [{ width: 256, height: 256, crop: 'fill' }] },
-        (error, result) => {
-          if (error) return reject(error);
-          resolve(result);
-        }
-      );
-      uploadStream.end(req.file.buffer);
+    // Upload image to Cloudinary (or local /api/uploads fallback when unconfigured)
+    const result = await uploadBuffer(req.file, {
+      folder: 'avatars',
+      transformation: [{ width: 256, height: 256, crop: 'fill' }]
     });
 
     // Update user profile in database
