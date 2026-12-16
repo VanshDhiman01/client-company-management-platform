@@ -160,7 +160,7 @@ export const AdminProjectDetails = ({ project: propProject, onBack: propOnBack }
               <Badge status={project.overallProgress === 100 ? 'Completed' : 'In Progress'} size="sm" />
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
-              Client: <span className="font-semibold text-slate-700">{project.companyName}</span> ({project.clientName}) • Budget: <span className="font-semibold text-slate-700">{project.budget}</span>
+              Client: <span className="font-semibold text-slate-700">{project.clientName}</span> • Budget: <span className="font-semibold text-slate-700">{project.budget}</span>
             </p>
           </div>
         </div>
@@ -477,7 +477,7 @@ export const AdminProjectDetails = ({ project: propProject, onBack: propOnBack }
           <div className="px-6 py-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold text-slate-900">
-                Official Communication Channel with {project.companyName}
+                Official Communication Channel with {project.clientName}
               </h2>
               <p className="text-[11px] text-slate-500">
                 Client communicates directly with Company PM

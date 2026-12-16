@@ -196,12 +196,9 @@ export const AdminMessages = () => {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
                         <h3 className="text-xs font-bold text-slate-900 truncate">
-                          {client.companyName || client.name}
+                          {client.name}
                         </h3>
                       </div>
-                      <p className="text-[11px] text-violet-700 font-medium truncate mt-0.5">
-                        Client: {client.name}
-                      </p>
                       <p className="text-xs text-slate-500 truncate mt-0.5">
                         {client.email}
                       </p>
@@ -223,7 +220,7 @@ export const AdminMessages = () => {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900">
-                    {activeConv.companyName} ({activeConv.clientName})
+                    {activeConv.clientName}
                   </h3>
                   <p className="text-xs text-slate-500">
                     Project Channel: {activeConv.projectName || 'General Organization Thread'}

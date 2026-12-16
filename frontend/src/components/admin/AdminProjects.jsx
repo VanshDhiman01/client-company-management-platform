@@ -168,7 +168,7 @@ export const AdminProjects = () => {
 
               <h3 className="text-base font-bold text-slate-900 leading-snug">{proj.name}</h3>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Client: {proj.companyName} ({proj.clientName})
+                Client: {proj.clientName}
               </p>
               <p className="text-xs text-slate-600 line-clamp-2 mt-2 leading-relaxed">
                 {proj.description}
@@ -235,7 +235,7 @@ export const AdminProjects = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Client Organization *
+                Client *
               </label>
               <select
                 value={projClientId}
@@ -244,7 +244,7 @@ export const AdminProjects = () => {
               >
                 {clients.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.companyName} ({c.name})
+                    {c.name}
                   </option>
                 ))}
               </select>

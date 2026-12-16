@@ -119,12 +119,9 @@ export const Header = ({ onMobileMenuToggle }) => {
                 <span className="text-slate-400 font-bold text-xs">{currentUser.name.charAt(0)}</span>
               </div>
             )}
-            <div className="hidden lg:flex flex-col text-left">
+            <div className="hidden lg:flex items-center text-left">
               <span className="text-xs font-semibold text-slate-800 leading-tight">
                 {currentUser.name}
-              </span>
-              <span className="text-[11px] text-slate-500 leading-tight">
-                {currentUser.companyName || currentUser.title || currentUser.role}
               </span>
             </div>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden sm:inline" />

@@ -238,7 +238,7 @@ export const ClientMessages = () => {
                     </span>
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Direct channel for {currentUser.companyName || 'Your Organization'} • Managed by Technical PM
+                    Direct channel for {currentUser.name} • Managed by Technical PM
                   </p>
                 </div>
               </div>

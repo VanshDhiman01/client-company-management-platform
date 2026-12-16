@@ -391,7 +391,7 @@ export const AdminTasks = () => {
               >
                 {projects.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.name} ({p.companyName})
+                    {p.name} ({p.clientName})
                   </option>
                 ))}
               </select>

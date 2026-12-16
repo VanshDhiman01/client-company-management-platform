@@ -145,7 +145,6 @@ export const AdminClients = () => {
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-slate-500 font-medium">{user.companyName || user.title || 'Platform User'}</p>
                         </div>
                       </div>
                     </td>
@@ -177,7 +176,7 @@ export const AdminClients = () => {
         <Modal
           isOpen={!!selectedClient}
           onClose={() => setSelectedClient(null)}
-          title={`${selectedClient.name} — ${selectedClient.companyName || selectedClient.role}`}
+          title={selectedClient.name}
           subtitle="User account details, assigned role governance, and project activity."
           maxWidth="2xl"
         >
@@ -198,7 +197,6 @@ export const AdminClients = () => {
                 )}
                 <div className="space-y-1">
                   <h3 className="text-sm font-bold text-slate-900">{selectedClient.name}</h3>
-                  <p className="text-xs text-slate-600">{selectedClient.companyName || selectedClient.title}</p>
                   <div className="flex items-center gap-3 text-[11px] text-slate-500">
                     <span>{selectedClient.email}</span>
                     <span>•</span>

@@ -170,9 +170,6 @@ export const Sidebar = ({ isOpen, onClose }) => {
           )}
           <div className="min-w-0 flex-1">
             <p className="text-xs font-semibold text-white truncate">{currentUser.name}</p>
-            <p className="text-[11px] text-slate-400 truncate">
-              {currentUser.companyName || currentUser.title || currentUser.role}
-            </p>
           </div>
         </div>
 
