@@ -94,6 +94,11 @@ export const Sidebar = ({ isOpen, onClose }) => {
       label: 'My Tasks',
       icon: CheckSquare
     },
+    {
+      path: '/developer/messages',
+      label: 'Messages',
+      icon: MessageSquare
+    },
     { path: '/developer/profile', label: 'Profile', icon: User }
   ];
 
@@ -141,7 +146,7 @@ export const Sidebar = ({ isOpen, onClose }) => {
                 {currentUser.role === 'CLIENT'
                   ? 'Client Portal'
                   : currentUser.role === 'ADMIN'
-                  ? 'Admin & PM Console'
+                  ? 'Admin & PM Portal'
                   : 'Developer Studio'}
               </span>
             </div>

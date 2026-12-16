@@ -93,7 +93,7 @@ export const AdminDashboard = () => {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
-              Admin & Project Manager Console
+              Admin & Project Manager Dashboard
             </h1>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-100 text-violet-800 border border-violet-200">
               Full System Access

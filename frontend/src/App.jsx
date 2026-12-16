@@ -180,6 +180,7 @@ export default function App() {
             <Route path="projects" element={<DeveloperProjects />} />
             <Route path="projects/:id" element={<DeveloperProjects />} />
             <Route path="tasks" element={<DeveloperTasks />} />
+            <Route path="messages" element={<ClientMessages selfRole="DEVELOPER" />} />
             <Route path="profile" element={<DeveloperProfile />} />
           </Route>
 

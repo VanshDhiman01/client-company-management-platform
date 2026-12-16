@@ -4,7 +4,6 @@ import {
   Clock,
   CheckCircle2,
   LifeBuoy,
-  Code2,
   Layers,
   ArrowUpRight,
   TrendingUp,
@@ -53,10 +52,6 @@ export const DeveloperDashboard = () => {
       <div className="bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-sm border border-slate-800 relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-300 text-xs font-semibold mb-3">
-              <Code2 className="w-3.5 h-3.5" />
-              <span>Developer Engineering Console</span>
-            </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Welcome back, {currentUser.name}
             </h1>
