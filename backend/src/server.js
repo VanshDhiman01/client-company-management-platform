@@ -32,6 +32,18 @@ io.on('connection', (socket) => {
       socket.leave(room);
     }
   });
+
+  socket.on('join_user', (userId) => {
+    if (userId) {
+      socket.join(`user:${userId}`);
+    }
+  });
+
+  socket.on('leave_user', (userId) => {
+    if (userId) {
+      socket.leave(`user:${userId}`);
+    }
+  });
 });
 
 server.listen(PORT, () => {

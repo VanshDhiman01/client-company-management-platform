@@ -3,8 +3,11 @@ import { PrismaClient } from '@prisma/client';
 const prisma = new PrismaClient();
 
 export const getUsersByRole = async (role) => {
+  const normalized = (role || '').toUpperCase();
+  const where = normalized && normalized !== 'ALL' ? { role: normalized } : undefined;
+
   return prisma.user.findMany({
-    where: { role: role.toUpperCase() },
+    where,
     select: {
       id: true,
       name: true,
@@ -20,7 +23,12 @@ export const getUsersByRole = async (role) => {
 
 export const getOrCreateConversation = async (clientId, adminId) => {
   let conversation = await prisma.conversation.findFirst({
-    where: { clientId, adminId },
+    where: {
+      OR: [
+        { clientId, adminId },
+        { clientId: adminId, adminId: clientId }
+      ]
+    },
     include: {
       messages: {
         orderBy: { timestamp: 'asc' }
@@ -53,22 +61,17 @@ export const getOrCreateConversation = async (clientId, adminId) => {
   return conversation;
 };
 
-export const getAllConversations = async (userId, userRole) => {
-  const whereCondition =
-    userRole === 'CLIENT'
-      ? { clientId: userId }
-      : userRole === 'ADMIN'
-      ? { OR: [{ adminId: userId }, { adminId: { not: '' } }] }
-      : {};
-
+export const getAllConversations = async (userId) => {
   return prisma.conversation.findMany({
-    where: whereCondition,
+    where: {
+      OR: [{ clientId: userId }, { adminId: userId }]
+    },
     include: {
       messages: {
         orderBy: { timestamp: 'asc' }
       }
     },
-    orderBy: { updatedAt: 'desc' }
+    orderBy: { lastMessageTime: 'desc' }
   });
 };
 
@@ -85,7 +88,7 @@ export const getConversationById = async (id, userId, userRole) => {
   if (!conversation) return null;
 
   // Verify access control
-  if (userRole === 'CLIENT' && conversation.clientId !== userId) {
+  if (userRole !== 'ADMIN' && conversation.clientId !== userId && conversation.adminId !== userId) {
     throw new Error('Unauthorized access to this conversation');
   }
 
@@ -124,20 +127,31 @@ export const sendMessage = async (conversationId, senderId, senderName, senderRo
     }
   });
 
-  const isClientSender = senderRole === 'CLIENT';
+  const isClientSlotSender = senderId === conversation.clientId;
   await prisma.conversation.update({
     where: { id: conversationId },
     data: {
       lastMessage: text ? text : (attachmentName ? `Attachment: ${attachmentName}` : 'New attachment'),
       lastMessageTime: new Date(),
-      unreadCountAdmin: isClientSender ? { increment: 1 } : 0,
-      unreadCountClient: isClientSender ? 0 : { increment: 1 }
+      unreadCountAdmin: isClientSlotSender ? { increment: 1 } : 0,
+      unreadCountClient: isClientSlotSender ? 0 : { increment: 1 }
     }
   });
 
-  // Emit real-time socket event to the room `conversation:<id>`
+  // Emit real-time socket event to the room `conversation:<id>` and both participants' user rooms
   if (io) {
     io.to(`conversation:${conversationId}`).emit('new_message', message);
+    const activityPayload = {
+      conversationId,
+      clientId: conversation.clientId,
+      adminId: conversation.adminId,
+      senderId,
+      lastMessageTime: message.timestamp
+    };
+    io.to(`user:${conversation.clientId}`).emit('conversation_activity', activityPayload);
+    if (conversation.adminId !== conversation.clientId) {
+      io.to(`user:${conversation.adminId}`).emit('conversation_activity', activityPayload);
+    }
   }
 
   return message;
