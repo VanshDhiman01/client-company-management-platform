@@ -318,7 +318,7 @@ export const AdminProjectDetails = ({ project: propProject, onBack: propOnBack }
                         <p className="text-[11px] text-slate-500 line-clamp-1">{t.description}</p>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="font-semibold text-teal-700 bg-teal-50 px-2 py-1 rounded-lg border border-teal-200 text-[11px]">
+                        <span className="inline-flex items-center whitespace-nowrap font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200 text-[11px]">
                           {t.assignedDeveloperName || (t.assignedDeveloperId ? users.find((u) => u.id === t.assignedDeveloperId)?.name : '') || 'Unassigned'}
                         </span>
                       </td>

@@ -272,7 +272,7 @@ export const AdminTasks = () => {
                     {(() => {
                       const resolvedName = task.assignedDeveloperName || (task.assignedDeveloperId ? users.find((u) => u.id === task.assignedDeveloperId)?.name : null);
                       return resolvedName ? (
-                        <span className="font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200 text-[11px]">
+                        <span className="inline-flex items-center whitespace-nowrap font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200 text-[11px]">
                           {resolvedName}
                         </span>
                       ) : (
