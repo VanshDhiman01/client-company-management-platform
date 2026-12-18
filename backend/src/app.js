@@ -7,6 +7,7 @@ import projectRequestRoutes from './routes/projectRequest.routes.js';
 import projectRoutes from './routes/project.routes.js';
 import taskRoutes from './routes/task.routes.js';
 import messageRoutes from './routes/message.routes.js';
+import aiAgentRoutes from './routes/aiAgent.routes.js';
 import { errorHandler } from './middleware/error.middleware.js';
 
 const app = express();
@@ -28,6 +29,7 @@ app.use('/api/requests', projectRequestRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/messages', messageRoutes);
+app.use('/api/ai/agent', aiAgentRoutes);
 
 // Global Error Handler
 app.use(errorHandler);
