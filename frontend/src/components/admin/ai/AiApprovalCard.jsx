@@ -4,8 +4,8 @@ import { CheckCircle2, XCircle, ShieldAlert, ListPlus, Send } from 'lucide-react
 const PRIORITY_OPTIONS = ['LOW', 'MEDIUM', 'HIGH', 'URGENT'];
 
 /**
- * Human-in-the-Loop (HITL) approval card rendered inside the Ask AI chat when
- * the LangGraph agent pauses before creating a task or sending a message.
+ * Human-in-the-Loop (HITL) approval card rendered inside the dark Ask AI drawer
+ * when the LangGraph agent pauses before creating a task or sending a message.
  */
 export const AiApprovalCard = ({
   approval,
@@ -52,30 +52,33 @@ export const AiApprovalCard = ({
     }));
   };
 
+  const inputCls =
+    'w-full px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-950 text-xs text-slate-100 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 focus:outline-hidden disabled:opacity-60';
+
   return (
-    <div className="mt-2.5 rounded-2xl border border-amber-200 bg-amber-50/60 p-3.5 space-y-3 text-xs">
+    <div className="mt-2.5 rounded-2xl border border-blue-500/30 bg-slate-950/90 p-3.5 space-y-3 text-xs">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 font-bold text-amber-900">
+        <div className="flex items-center gap-1.5 font-bold text-white">
           {isCreateTask ? (
-            <ListPlus className="w-4 h-4 text-violet-600 shrink-0" />
+            <ListPlus className="w-4 h-4 text-blue-400 shrink-0" />
           ) : (
-            <Send className="w-4 h-4 text-violet-600 shrink-0" />
+            <Send className="w-4 h-4 text-blue-400 shrink-0" />
           )}
           <span>{isCreateTask ? 'Confirm New Task' : 'Confirm Message'}</span>
         </div>
 
         {status === 'approved' ? (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-semibold">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-semibold">
             <CheckCircle2 className="w-3 h-3" />
             Approved
           </span>
         ) : status === 'cancelled' ? (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-semibold">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-semibold">
             <XCircle className="w-3 h-3" />
             Cancelled
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-semibold">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[10px] font-semibold">
             <ShieldAlert className="w-3 h-3" />
             Waiting Approval
           </span>
@@ -85,24 +88,24 @@ export const AiApprovalCard = ({
       {isCreateTask ? (
         <div className="space-y-2">
           <div>
-            <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">Task Title</label>
+            <label className="block text-[10px] font-semibold text-slate-400 mb-0.5">Task Title</label>
             <input
               type="text"
               disabled={isResolved || isSubmitting}
               value={draft.title || ''}
               onChange={(e) => setDraft((prev) => ({ ...prev, title: e.target.value }))}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 disabled:bg-slate-100"
+              className={inputCls}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">Project</label>
+              <label className="block text-[10px] font-semibold text-slate-400 mb-0.5">Project</label>
               <select
                 disabled={isResolved || isSubmitting}
                 value={draft.projectId || ''}
                 onChange={(e) => handleProjectChange(e.target.value)}
-                className="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 disabled:bg-slate-100"
+                className={inputCls}
               >
                 {projects.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -113,12 +116,12 @@ export const AiApprovalCard = ({
             </div>
 
             <div>
-              <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">Developer</label>
+              <label className="block text-[10px] font-semibold text-slate-400 mb-0.5">Developer</label>
               <select
                 disabled={isResolved || isSubmitting}
                 value={draft.assignedDeveloperId || ''}
                 onChange={(e) => handleDeveloperChange(e.target.value)}
-                className="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 disabled:bg-slate-100"
+                className={inputCls}
               >
                 {developers.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -131,12 +134,12 @@ export const AiApprovalCard = ({
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">Priority</label>
+              <label className="block text-[10px] font-semibold text-slate-400 mb-0.5">Priority</label>
               <select
                 disabled={isResolved || isSubmitting}
                 value={draft.priority || 'MEDIUM'}
                 onChange={(e) => setDraft((prev) => ({ ...prev, priority: e.target.value }))}
-                className="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 disabled:bg-slate-100"
+                className={inputCls}
               >
                 {PRIORITY_OPTIONS.map((p) => (
                   <option key={p} value={p}>
@@ -147,13 +150,13 @@ export const AiApprovalCard = ({
             </div>
 
             <div>
-              <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">Due Date</label>
+              <label className="block text-[10px] font-semibold text-slate-400 mb-0.5">Due Date</label>
               <input
                 type="date"
                 disabled={isResolved || isSubmitting}
                 value={draft.dueDate || ''}
                 onChange={(e) => setDraft((prev) => ({ ...prev, dueDate: e.target.value }))}
-                className="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 disabled:bg-slate-100"
+                className={inputCls}
               />
             </div>
           </div>
@@ -161,12 +164,12 @@ export const AiApprovalCard = ({
       ) : (
         <div className="space-y-2">
           <div>
-            <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">Recipient</label>
+            <label className="block text-[10px] font-semibold text-slate-400 mb-0.5">Recipient</label>
             <select
               disabled={isResolved || isSubmitting}
               value={draft.recipientId || ''}
               onChange={(e) => handleRecipientChange(e.target.value)}
-              className="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 disabled:bg-slate-100"
+              className={inputCls}
             >
               {recipients.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -177,13 +180,13 @@ export const AiApprovalCard = ({
           </div>
 
           <div>
-            <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">Message</label>
+            <label className="block text-[10px] font-semibold text-slate-400 mb-0.5">Message</label>
             <textarea
               rows={2}
               disabled={isResolved || isSubmitting}
               value={draft.text || ''}
               onChange={(e) => setDraft((prev) => ({ ...prev, text: e.target.value }))}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 disabled:bg-slate-100"
+              className={inputCls}
             />
           </div>
         </div>
@@ -195,7 +198,7 @@ export const AiApprovalCard = ({
             type="button"
             disabled={isSubmitting}
             onClick={onCancel}
-            className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold text-[11px] cursor-pointer disabled:opacity-50"
+            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-[11px] cursor-pointer disabled:opacity-50"
           >
             Cancel
           </button>
@@ -203,7 +206,7 @@ export const AiApprovalCard = ({
             type="button"
             disabled={isSubmitting}
             onClick={() => onApprove(draft)}
-            className="px-3.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-semibold text-[11px] shadow-xs cursor-pointer disabled:opacity-50"
+            className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-[11px] shadow-xs cursor-pointer disabled:opacity-50"
           >
             {isSubmitting ? 'Applying...' : 'Approve'}
           </button>
