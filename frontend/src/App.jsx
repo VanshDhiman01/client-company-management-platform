@@ -25,6 +25,7 @@ import { AdminTasks } from './components/admin/AdminTasks';
 import { AdminDevelopers } from './components/admin/AdminDevelopers';
 import { AdminMessages } from './components/admin/AdminMessages';
 import { AdminProfile } from './components/admin/AdminProfile';
+import { AiAssistantDrawer } from './components/admin/ai/AiAssistantDrawer';
 
 // Developer Components
 import { DeveloperDashboard } from './components/developer/DeveloperDashboard';
@@ -96,6 +97,7 @@ const RootRedirect = () => {
  * Main Layout Shell for authenticated role routes
  */
 const DashboardLayout = () => {
+  const { currentUser } = useApp();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
@@ -115,6 +117,8 @@ const DashboardLayout = () => {
           </main>
         </div>
       </div>
+
+      {currentUser?.role === 'ADMIN' && <AiAssistantDrawer />}
     </div>
   );
 };
@@ -180,6 +184,7 @@ export default function App() {
             <Route path="projects" element={<DeveloperProjects />} />
             <Route path="projects/:id" element={<DeveloperProjects />} />
             <Route path="tasks" element={<DeveloperTasks />} />
+            <Route path="messages" element={<ClientMessages selfRole="DEVELOPER" />} />
             <Route path="profile" element={<DeveloperProfile />} />
           </Route>
 

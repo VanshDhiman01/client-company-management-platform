@@ -1,5 +1,5 @@
 import * as messageService from '../services/message.service.js';
-import cloudinary from '../config/cloudinary.js';
+import { uploadBuffer } from '../config/cloudinary.js';
 
 export const getUsersByRole = async (req, res, next) => {
   try {
@@ -105,26 +105,17 @@ export const sendMessageWithAttachment = async (req, res, next) => {
       attachmentType = req.file.mimetype;
       attachmentSize = (req.file.size / (1024 * 1024)).toFixed(2) + ' MB';
 
-      const uploadStream = cloudinary.uploader.upload_stream(
-        { resource_type: 'auto', folder: 'client-messages' },
-        async (error, result) => {
-          if (error) {
-            return next(error);
-          }
-          attachmentUrl = result.secure_url;
-          
-          try {
-            const message = await messageService.sendMessage(
-              id, senderId, senderName, senderRole, (text || '').trim(), io,
-              attachmentUrl, attachmentName, attachmentType, attachmentSize
-            );
-            res.status(201).json({ success: true, message });
-          } catch (err) {
-            next(err);
-          }
-        }
+      const result = await uploadBuffer(req.file, {
+        resource_type: 'auto',
+        folder: 'client-messages'
+      });
+      attachmentUrl = result.secure_url;
+
+      const message = await messageService.sendMessage(
+        id, senderId, senderName, senderRole, (text || '').trim(), io,
+        attachmentUrl, attachmentName, attachmentType, attachmentSize
       );
-      uploadStream.end(req.file.buffer);
+      res.status(201).json({ success: true, message });
     } else {
       if (!text || !text.trim()) {
         return res.status(400).json({ success: false, message: 'Message text is required' });

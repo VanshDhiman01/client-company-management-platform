@@ -45,3 +45,34 @@ export const unsubscribeFromNewMessages = () => {
     s.off('new_message');
   }
 };
+
+export const joinUserRoom = (userId) => {
+  const s = initSocket();
+  if (s && userId) {
+    s.emit('join_user', userId);
+  }
+};
+
+export const leaveUserRoom = (userId) => {
+  const s = initSocket();
+  if (s && userId) {
+    s.emit('leave_user', userId);
+  }
+};
+
+export const subscribeToConversationActivity = (callback) => {
+  const s = initSocket();
+  if (s) {
+    s.off('conversation_activity');
+    s.on('conversation_activity', (payload) => {
+      callback(payload);
+    });
+  }
+};
+
+export const unsubscribeFromConversationActivity = () => {
+  const s = initSocket();
+  if (s) {
+    s.off('conversation_activity');
+  }
+};

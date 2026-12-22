@@ -118,7 +118,6 @@ export const AdminProjectRequests = () => {
                   <tr key={req.id} className="hover:bg-slate-50/70 transition-colors">
                     <td className="px-6 py-4">
                       <p className="font-bold text-slate-900">{req.clientName}</p>
-                      <p className="text-[11px] text-slate-500">{req.companyName}</p>
                     </td>
                     <td className="px-6 py-4">
                       <p className="font-bold text-slate-900">{req.projectName}</p>
@@ -162,7 +161,7 @@ export const AdminProjectRequests = () => {
           isOpen={!!selectedReq}
           onClose={() => setSelectedReq(null)}
           title={`Review Request: ${selectedReq.projectName}`}
-          subtitle={`Submitted by ${selectedReq.clientName} (${selectedReq.companyName}) on ${selectedReq.submittedDate}`}
+          subtitle={`Submitted by ${selectedReq.clientName} on ${selectedReq.submittedDate}`}
           maxWidth="2xl"
         >
           <div className="space-y-6">

@@ -93,7 +93,7 @@ export const AdminDashboard = () => {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
-              Admin & Project Manager Console
+              Admin & Project Manager Dashboard
             </h1>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-100 text-violet-800 border border-violet-200">
               Full System Access
@@ -234,7 +234,6 @@ export const AdminDashboard = () => {
                 <tr key={req.id} className="hover:bg-slate-50 transition-colors">
                   <td className="px-6 py-3.5">
                     <p className="font-bold text-slate-900">{req.clientName}</p>
-                    <p className="text-[11px] text-slate-500">{req.companyName}</p>
                   </td>
                   <td className="px-6 py-3.5 font-semibold text-slate-800">
                     {req.projectName}
@@ -303,7 +302,7 @@ export const AdminDashboard = () => {
             <thead className="bg-slate-50/70 text-slate-500 font-semibold border-b border-slate-200">
               <tr>
                 <th className="px-6 py-3">Project</th>
-                <th className="px-6 py-3">Client Organization</th>
+                <th className="px-6 py-3">Client</th>
                 <th className="px-6 py-3 w-48">Overall Progress</th>
                 <th className="px-6 py-3">Deadline</th>
               </tr>
@@ -316,8 +315,7 @@ export const AdminDashboard = () => {
                     <p className="text-[11px] text-slate-500">{proj.category}</p>
                   </td>
                   <td className="px-6 py-3.5">
-                    <span className="font-semibold text-slate-800">{proj.companyName}</span>
-                    <p className="text-[11px] text-slate-400">{proj.clientName}</p>
+                    <span className="font-semibold text-slate-800">{proj.clientName}</span>
                   </td>
                   <td className="px-6 py-3.5">
                     <div className="space-y-1">
@@ -403,7 +401,6 @@ export const AdminDashboard = () => {
                         )}
                         <div>
                           <p className="font-bold text-slate-900">{user.name}</p>
-                          <p className="text-[11px] text-slate-500">{user.companyName || user.title || 'Platform User'}</p>
                         </div>
                       </div>
                     </td>
